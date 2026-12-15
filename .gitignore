@@ -1,0 +1,14 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+dist/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local personal planning & secrets (never commit)
+ROADMAP.md
+.env
+.env.*
+!.env.example
