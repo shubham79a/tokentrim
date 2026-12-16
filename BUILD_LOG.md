@@ -6,3 +6,10 @@
 **Learned:** Sequential waterfall ordering (downgrade -> prompt caching -> batch -> routing -> Meterline 20% committed capacity) prevents phantom savings when a model is replaced.
 **Stuck on:** None — CI pipeline and all 7 cost engine tests pass locally.
 **Tomorrow:** Build the multi-line Workload Input UI (with reload persistence) and the Plain-English AI Intake endpoint (`/api/intake`) with Zod schema validation, rate limiting, and a hard <= \$5/day spend cap.
+
+## Day 2 — 2026-12-16
+**Hours worked:** 3.5
+**Shipped today:** Built the multi-line `WorkloadBuilder` UI with `localStorage` reload persistence (`src/components/WorkloadBuilder.tsx`), fixed an SSR hydration mismatch on initial line IDs, implemented `POST /api/intake` with Zod validation, per-IP rate limiting, and a hard <= \$5/day UTC spend cap (`src/lib/intake-schema.ts`, `src/lib/intake-guardrails.ts`), added 4 intake/guardrail unit tests (`11/11` passing), wired `"Inferred"` badges + review-before-calculate gate into the UI, and documented the full prompt and schema in `PROMPTS.md`.
+**Learned:** Separating AI extraction from cost calculation via an explicit review gate and `inferredFields` badges makes users trust the numbers—and keeping `eslint.config.mjs` ignoring `.next/**` prevents false lint failures after local builds.
+**Stuck on:** Hit a Next.js hydration error from `Date.now()` in initial `useState` and ESLint scanning `.next/`; resolved both cleanly.
+**Tomorrow:** Build the full Results page (lever contribution chart, top-3 model comparison table, > \$1,000/mo Meterline CTA and < \$50/mo honest fallback), wire real DB persistence + transactional email for lead capture, and begin customer interviews.
