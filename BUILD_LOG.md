@@ -13,3 +13,10 @@
 **Learned:** Separating AI extraction from cost calculation via an explicit review gate and `inferredFields` badges makes users trust the numbers—and keeping `eslint.config.mjs` ignoring `.next/**` prevents false lint failures after local builds.
 **Stuck on:** Hit a Next.js hydration error from `Date.now()` in initial `useState` and ESLint scanning `.next/`; resolved both cleanly.
 **Tomorrow:** Build the full Results page (lever contribution chart, top-3 model comparison table, > \$1,000/mo Meterline CTA and < \$50/mo honest fallback), wire real DB persistence + transactional email for lead capture, and begin customer interviews.
+
+## Day 3 — 2026-12-17
+**Hours worked:** 3.5
+**Shipped today:** Built the full `AuditResults` view (`src/components/AuditResults.tsx`) with headline metrics, sequential lever contribution chart, per-line Top 3 Model Options table, > \$1,000/mo Meterline CTA, and < \$50/mo honest price-drop signup; implemented `POST /api/reports` with Zod validation, per-IP rate limiting, Postgres (`DATABASE_URL`) persistence + local dev fallback (`src/lib/db.ts`), Resend transactional email (`src/lib/email.ts`), and `LeadCaptureForm` (`src/components/LeadCaptureForm.tsx`) plus 3 new tests (`14/14` passing).
+**Learned:** Re-running `calculateWorkloadAudit` on the server before saving a report prevents tampered client totals from ever reaching the database or public share link.
+**Stuck on:** None — all lint, typecheck, and 14 unit tests pass locally.
+**Tomorrow:** Build the public shareable report route (`/r/[id]`) with PII stripped and dynamic Open Graph / Twitter card images, complete the 3 real customer conversations in `CUSTOMER_CONVERSATIONS.md`, and write `LANDING_COPY.md`.
