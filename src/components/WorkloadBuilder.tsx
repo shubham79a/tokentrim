@@ -14,6 +14,7 @@ import {
   Wand2,
 } from "lucide-react";
 import { calculateWorkloadAudit } from "@/lib/cost-engine";
+import { AuditResults } from "@/components/AuditResults";
 import {
   MAX_INTAKE_CHARS,
   type InferredFieldName,
@@ -770,52 +771,7 @@ export function WorkloadBuilder() {
           </button>
         </div>
       ) : (
-        audit && (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-5">
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400">
-                  Current Monthly Spend
-                </p>
-                <p className="mt-1 text-2xl font-bold text-white">
-                  {formatUsd(audit.totalCurrentMonthlyCost)}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400">
-                  Optimised Monthly Spend
-                </p>
-                <p className="mt-1 text-2xl font-bold text-emerald-400">
-                  {formatUsd(audit.totalOptimisedMonthlyCost)}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400">
-                  Potential Annual Savings
-                </p>
-                <p className="mt-1 text-2xl font-bold text-emerald-300">
-                  {formatUsd(audit.totalAnnualSavings)}
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 space-y-2 border-t border-emerald-500/20 pt-3 text-xs text-slate-300">
-              {audit.lines.map((r) => (
-                <div
-                  key={r.lineId}
-                  className="flex flex-wrap justify-between gap-2"
-                >
-                  <span>
-                    <strong className="text-white">{r.lineName}:</strong>{" "}
-                    {r.reason}
-                  </span>
-                  <span className="font-mono text-emerald-300">
-                    Save {formatUsd(r.monthlySavings)}/mo
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )
+        audit && <AuditResults audit={audit} />
       )}
     </section>
   );
