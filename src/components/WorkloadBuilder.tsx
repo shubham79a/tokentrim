@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { calculateWorkloadAudit } from "@/lib/cost-engine";
 import { AuditResults } from "@/components/AuditResults";
+import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 import {
   MAX_INTAKE_CHARS,
   type InferredFieldName,
@@ -771,7 +772,17 @@ export function WorkloadBuilder() {
           </button>
         </div>
       ) : (
-        audit && <AuditResults audit={audit} />
+        audit && (
+          <AuditResults
+            audit={audit}
+            leadCaptureSlot={
+              <LeadCaptureForm
+                lines={lines}
+                monthlySavings={audit.totalMonthlySavings}
+              />
+            }
+          />
+        )
       )}
     </section>
   );
